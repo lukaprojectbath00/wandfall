@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Wandfall">
+<meta name="theme-color" content="#05040a">
+<title>Wandfall</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:radial-gradient(ellipse at 70% 20%,#1d1638,#05040a 70%);color:#f1ead6;font:16px/1.4 "Alegreya Sans",system-ui,sans-serif}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
+h1{font:800 clamp(44px,11vw,84px)/1 Cinzel,serif;letter-spacing:.05em;background:linear-gradient(180deg,#fff3cf,#ffd77a 45%,#b8862e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.games{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;width:min(720px,100%)}
+a.g{flex:1 1 260px;display:block;text-decoration:none;color:inherit;background:rgba(255,255,255,.05);border:1px solid #ffd77a55;border-radius:16px;padding:18px 20px}
+a.g b{display:block;font:800 22px Cinzel,serif;color:#ffd77a;margin-bottom:4px}
+a.g span{opacity:.8;font-size:15px}
+#st{font-size:14px;opacity:.75;text-align:center;max-width:520px}
+#st.ok{color:#9dffb0;opacity:1}
+</style></head><body><main>
+<h1>Wandfall</h1>
+<div class="games">
+<a class="g" href="territory/"><b>Territory</b><span>Fly your wand, draw your colour, claim the void. Spells only stun and push.</span></a>
+<a class="g" href="wandfall/"><b>Duel</b><span>The original space duel. Level up, knock out rivals, earn Galleons.</span></a>
+</div>
+<p id="st">Getting the games ready for offline play…</p>
+</main>
+<script>
+const st=document.getElementById('st');
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>navigator.serviceWorker.ready).then(()=>caches.open('wandfall-v1')).then(c=>c.keys()).then(k=>{
+  if(k.length>=10){st.textContent='Ready to play offline. Add this page to your Home Screen (Share, then Add to Home Screen).';st.className='ok'}
+  else setTimeout(()=>location.reload(),1500)}).catch(e=>{st.textContent='Offline mode could not be set up: '+e})}
+else st.textContent='This browser cannot save the game for offline play.';
+</script></body></html>
